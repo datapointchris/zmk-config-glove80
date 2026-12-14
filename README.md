@@ -117,9 +117,11 @@ zmk --help            # every command
 
 `zmk` bind-mounts the sibling `shared/` into the build container. An edit there reaches the next
 local build with no commit. CI has no such mount. It resolves zmk-shared through
-`config/west.yml`, from GitHub at `main`. A change spanning both repos therefore pushes zmk-shared
-first. Otherwise the board's CI run compiles against a `main` that lacks the change. A fork that
-changes shared behaviors points the `datapointchris` remote in `config/west.yml` at its own copy.
+`config/west.yml`, at the full commit named in its `revision`. A push to zmk-shared therefore
+changes no firmware until that pin moves. When a change spans both repos, push zmk-shared first.
+The board's commit then bumps `revision` to the new zmk-shared commit. When a fork changes shared
+behaviors, the fork points the `datapointchris` remote in `config/west.yml` at its own copy. It
+then pins its own commit.
 
 Every push builds on GitHub Actions. Each run attaches one `firmware` artifact holding a `.uf2` per
 `build.yaml` entry. A fork with no Docker can flash from that.

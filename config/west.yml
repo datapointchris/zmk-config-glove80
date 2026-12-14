@@ -11,6 +11,8 @@ manifest:
       import: app/west.yml
     - name: zmk-shared
       remote: datapointchris
-      revision: main
+      # This firmware compiles zmk-shared at this full commit, and only a bump here moves it.
+      # zmk-shared cuts no release tags. When a change needs a newer shared behavior, it bumps this.
+      revision: ce5287a9004125906b728d4abc287f882e0f9f4d
   self:
     path: config
