@@ -7,7 +7,9 @@ manifest:
   projects:
     - name: zmk
       remote: moergo-sc
-      revision: main
+      # MoErgo's v26.09 release commit. build.yml calls the fork's workflow at this same
+      # commit, so a bump changes both refs in one commit.
+      revision: ce69e85f585c724142aae37ddf8a7e019ff19e93
       import: app/west.yml
     - name: zmk-shared
       remote: datapointchris

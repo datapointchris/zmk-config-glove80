@@ -138,14 +138,21 @@ fetches it again.
 
 ## The MoErgo fork — `RGB_STATUS` exists nowhere else
 
-`config/west.yml` pins `moergo-sc/zmk` at `main` rather than upstream `zmkfirmware/zmk`. Upstream
-defines the `glove80_lh` and `glove80_rh` boards too. The fork is kept for `RGB_STATUS`, the
-underglow status overlay the `magic` key taps. Upstream has no such behavior, so the keymap does
-not build against it.
+`config/west.yml` takes `moergo-sc/zmk` rather than upstream `zmkfirmware/zmk`, at the full commit
+of MoErgo's `v26.09` release. Upstream defines the `glove80_lh` and `glove80_rh` boards too. The
+fork is kept for `RGB_STATUS`, the underglow status overlay the `magic` key taps. Upstream has no
+such behavior, so the keymap does not build against it.
 
-CI calls MoErgo's reusable workflow to match the fork. Upstream's workflow on `main` assumes
+CI calls MoErgo's reusable workflow at that same commit. Upstream's workflow on `main` assumes
 Zephyr 4.1's board-variant scheme. Its compatibility check asks `west boards` for a `{qualifiers}`
 field the fork's older Zephyr does not have.
+
+A new MoErgo release reaches this firmware only through a commit here. That commit sets zmk's
+`revision` in `config/west.yml` and the `@<sha> # <tag>` ref in `.github/workflows/build.yml` to
+the commit the new tag names. `git ls-remote https://github.com/moergo-sc/zmk 'refs/tags/<tag>*'`
+prints it, from the `^{}` line where the tag is annotated. MoErgo's workflow still pulls the
+`zmkfirmware/zmk-build-arm:stable` image and takes no input for it. So the toolchain image floats
+until that workflow names another.
 
 `config/glove80.conf` turns on ZMK's pointing support with smooth scrolling. No layer binds a
 pointing key. Everything else comes from the fork's board definitions. The one `.conf` applies to

@@ -10,4 +10,5 @@ Read `../shared/CLAUDE.md` (zmk-shared, cloned beside this repo as `shared`) fir
 - **A layer's number is its block's position in `keymap`.** The `#define`s at the top only name it, so a new layer goes last. README § "Layers" has the table.
 - **The OS is fixed at build time, not switched at runtime.** There are no OS_MAC / WM_MAC layers, so the shared runtime-OS-switching guardrail does not apply. README § "Two firmwares per half" says how `build.yaml` builds both.
 - **Must use the MoErgo fork.** `config/west.yml` points at `moergo-sc/zmk`, because the `magic` key binds `RGB_STATUS` and only the fork has it. Changing this breaks the build. README § "The MoErgo fork" has the reason in full.
+- **The fork's two refs name one commit.** zmk's `revision` in `config/west.yml` and the `uses:` ref in `.github/workflows/build.yml` carry the same MoErgo commit, so a bump changes both in one commit.
 - **One `.conf` for both halves.** `config/glove80.conf` applies to each, so no half-specific `.conf` files exist.
