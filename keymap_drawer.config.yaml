@@ -20,16 +20,6 @@ parse_config:
     "&bt_2": "BT 2"
     "&bt_3": "BT 3"
 
-  # Define layer names if display-name doesn't work
-  layer_names:
-    - BASE
-    - COLEMAK
-    - DEVLEFT
-    - NPAD
-    - SYSTEM
-    - NAV
-    - WM
-
 draw_config:
   # One keyboard per row. Two columns halve the key size, and reading the
   # keys is worth more than the scrolling it saves.
